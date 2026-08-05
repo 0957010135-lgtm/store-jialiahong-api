@@ -1,0 +1,176 @@
+{
+  "info": {
+    "name": "Store Jia Lia Hong - APE 1",
+    "description": "Coleccion de pruebas para las APIs de Clientes y Facturacion",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" }
+  ],
+  "item": [
+    {
+      "name": "1. Clientes - Casos exitosos",
+      "item": [
+        {
+          "name": "1.1 Registrar cliente - Guayaquil",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/clientes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identificacion\": \"0912345678\",\n  \"nombres\": \"Roberto\",\n  \"apellidos\": \"Esponja\",\n  \"correo\": \"bob.esponja@fondodebikini.com\",\n  \"telefono\": \"0991234567\",\n  \"direccion\": \"Piña de Fondo de Bikini 124\",\n  \"ciudad\": \"Guayaquil\"\n}"
+            }
+          }
+        },
+        {
+          "name": "1.2 Registrar cliente - Quito",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/clientes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identificacion\": \"1712345678\",\n  \"nombres\": \"Eugenio\",\n  \"apellidos\": \"Cangrejo\",\n  \"correo\": \"cangrejo.crujiente@correo.com\",\n  \"telefono\": \"0987654321\",\n  \"direccion\": \"Av. Amazonas 456\",\n  \"ciudad\": \"Quito\"\n}"
+            }
+          }
+        },
+        {
+          "name": "1.3 Registrar cliente - Cuenca",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/clientes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identificacion\": \"0102345678\",\n  \"nombres\": \"Patricio\",\n  \"apellidos\": \"Estrella\",\n  \"correo\": \"patricio.estrella@correo.com\",\n  \"telefono\": \"0976543210\",\n  \"direccion\": \"Calle Larga, bajo una roca\",\n  \"ciudad\": \"Cuenca\"\n}"
+            }
+          }
+        },
+        {
+          "name": "1.4 Consultar todos los clientes",
+          "request": { "method": "GET", "url": "{{baseUrl}}/clientes" }
+        },
+        {
+          "name": "1.5 Consultar cliente por identificacion",
+          "request": { "method": "GET", "url": "{{baseUrl}}/clientes/0912345678" }
+        },
+        {
+          "name": "1.6 Consultar clientes por ciudad (Guayaquil)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/clientes/ciudad/Guayaquil" }
+        },
+        {
+          "name": "1.7 Actualizar cliente (telefono)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/clientes/0912345678",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identificacion\": \"0912345678\",\n  \"nombres\": \"Roberto\",\n  \"apellidos\": \"Esponja\",\n  \"correo\": \"bob.esponja@fondodebikini.com\",\n  \"telefono\": \"0999999999\",\n  \"direccion\": \"Pi\u00f1a de Fondo de Bikini 124\",\n  \"ciudad\": \"Guayaquil\"\n}"
+            }
+          }
+        },
+        {
+          "name": "1.8 Eliminar cliente (Cuenca)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/clientes/0102345678" }
+        }
+      ]
+    },
+    {
+      "name": "2. Clientes - Casos de error",
+      "item": [
+        {
+          "name": "2.1 Registrar cliente - correo invalido (esperado 400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/clientes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identificacion\": \"0999999999\",\n  \"nombres\": \"Calamardo\",\n  \"apellidos\": \"Tentaculos\",\n  \"correo\": \"correo-mal-formado\",\n  \"telefono\": \"0999999999\",\n  \"direccion\": \"Casa Moai 126\",\n  \"ciudad\": \"Guayaquil\"\n}"
+            }
+          }
+        },
+        {
+          "name": "2.2 Registrar cliente duplicado (esperado 409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/clientes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identificacion\": \"0912345678\",\n  \"nombres\": \"Roberto\",\n  \"apellidos\": \"Esponja\",\n  \"correo\": \"bob.esponja@fondodebikini.com\",\n  \"telefono\": \"0991234567\",\n  \"direccion\": \"Pi\u00f1a de Fondo de Bikini 124\",\n  \"ciudad\": \"Guayaquil\"\n}"
+            }
+          }
+        },
+        {
+          "name": "2.3 Consultar cliente inexistente (esperado 404)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/clientes/0000000000" }
+        }
+      ]
+    },
+    {
+      "name": "3. Facturacion - Casos exitosos",
+      "item": [
+        {
+          "name": "3.1 Generar factura - cliente existente",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/facturas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroFactura\": \"001-001-000000123\",\n  \"identificacionCliente\": \"0912345678\",\n  \"subtotal\": 150.00\n}"
+            }
+          }
+        },
+        {
+          "name": "3.2 Generar factura #2 - mismo cliente",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/facturas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroFactura\": \"001-001-000000124\",\n  \"identificacionCliente\": \"0912345678\",\n  \"subtotal\": 75.50\n}"
+            }
+          }
+        },
+        {
+          "name": "3.3 Consultar todas las facturas",
+          "request": { "method": "GET", "url": "{{baseUrl}}/facturas" }
+        },
+        {
+          "name": "3.4 Consultar factura por numero",
+          "request": { "method": "GET", "url": "{{baseUrl}}/facturas/001-001-000000123" }
+        },
+        {
+          "name": "3.5 Consultar facturas por cliente",
+          "request": { "method": "GET", "url": "{{baseUrl}}/facturas/cliente/0912345678" }
+        }
+      ]
+    },
+    {
+      "name": "4. Facturacion - Integracion entre servicios (caso clave)",
+      "item": [
+        {
+          "name": "4.1 Generar factura - cliente INEXISTENTE (esperado 404)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/facturas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroFactura\": \"001-001-000000999\",\n  \"identificacionCliente\": \"9999999999\",\n  \"subtotal\": 50.00\n}"
+            }
+          }
+        },
+        {
+          "name": "4.2 Consultar facturas de cliente inexistente (esperado 404)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/facturas/cliente/9999999999" }
+        }
+      ]
+    }
+  ]
+}
